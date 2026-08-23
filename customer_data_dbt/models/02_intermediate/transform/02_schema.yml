@@ -1,0 +1,25 @@
+version: 2
+
+#-------------------------------------------------------------------------------------
+#          D O C U M E N T A T I O N  //  T E S T S  //  C O N F I G U R A T I O N
+#-------------------------------------------------------------------------------------
+
+models:
+
+# This is a dbt model containing the documentation and configuration for the intermediate models.
+# It defines the SQL code that dbt will run to create the model.
+
+  - name: tra_customer_employees
+    description: "Table with transformed data of customers and employees"
+    config:
+      database: proceso_northwind
+    
+
+
+
+
+
+
+
+
+

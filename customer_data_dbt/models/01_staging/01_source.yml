@@ -1,0 +1,32 @@
+version: 2
+#-----------------------------
+#        S O U R C E S
+#-----------------------------
+# This is a dbt source configuration file. It defines the sources of data that dbt will use to build models.
+sources:
+  - name: db_northwind
+    database: Northwind
+    schema: dl_northwind
+    #config:
+      #enable: true  
+    tables: 
+      - name: customers
+      - name: employee_privileges
+      - name: employees
+      - name: inventory_transaction_types
+      - name: inventory_transactions
+      - name: invoices
+      - name: order_details
+      - name: order_details_status
+      - name: orders_status
+      - name: orders
+      - name: orders_tax_status
+      - name: privileges
+      - name: products
+      - name: purchase_order_details
+      - name: purchase_order_status
+      - name: purchase_orders
+      - name: shippers
+      - name: suppliers
+      - name: strings
+

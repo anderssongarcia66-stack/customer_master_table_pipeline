@@ -1,0 +1,36 @@
+version: 2
+
+#-------------------------------------------------------------------------------------
+#          D O C U M E N T A T I O N // T E S T S // C O N F I G U R A T I O N
+#-------------------------------------------------------------------------------------
+
+models:
+  - name: results
+    description: "Results of the analysis"
+    columns:
+      - name: id
+        description: "Unique identifier for each result"
+        type: integer
+      - name: analysis_id
+        description: "Identifier for the associated analysis"
+        type: integer
+      - name: metric_name
+        description: "Name of the metric calculated"
+        type: string
+      - name: metric_value
+        description: "Value of the calculated metric"
+        type: float
+      - name: created_at
+        description: "Timestamp when the result was created"
+        type: timestamp
+    
+
+    columns:
+      - name: id
+        description: "Unique identifier for each result"
+        tests:
+          - not_null
+          - unique
+
+
+          

@@ -1,0 +1,62 @@
+
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'customer_data_dbt'
+version: '1.0.0'
+config-version: 2
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'customer_data_dbt'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"  # directory which will store compiled SQL files
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+# In this example config, we tell dbt to build all models in the example/
+# directory as views. These settings can be overridden in the individual model
+# files using the `{{ config(...) }}` macro.
+
+models:
+  customer_data_dbt:  # Main project namespace for organizing model folders
+
+  # Config applies to all files under models/
+
+    01_staging:                            # Folder containing staging models (raw → cleaned)
+      +enabled: true                       # Enables all models inside this folder
+      +materialized: table                 # Sets materialization for all models here (table or view)
+      #+database: proceso_northwind        # Optional: override database for all models in this folder
+      #+schema: stg_northwind              # Optional: override schema for staging layer
+
+    02_intermediate:                       # Folder for intermediate transformations (joins, enrichments)
+      +enabled: true                       # Enables all models inside this folder
+      +materialized: table                 # Sets materialization for all models here (table or view)
+      #+database: proceso_northwind        # Optional: override database for intermediate layer
+      #+schema: int_northwind              # Optional: override schema for intermediate layer
+      #dim_date:                           # Example of a specific model override inside this folder
+        #+materialized: view               # Overrides materialization only for dim_date model
+
+    03_results:                            # Folder for final output models (business-ready tables)
+      +enabled: true                       # Enables all models inside this folder
+      +materialized: table                 # Sets materialization for all models here (table or view)
+      +database: resultado_northwind       # Optional: override database for results layer
+      #+schema: res_northwind              # Optional: override schema for results layer
+
+
+
+

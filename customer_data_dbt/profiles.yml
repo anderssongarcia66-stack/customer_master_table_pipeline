@@ -1,0 +1,22 @@
+customer_data_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: sqlserver
+      driver: ODBC Driver 17 for SQL Server # O la versión instalada
+      server: GIO
+      #host: <tu_servidor>
+      port: 1433
+      #user: andegarc
+      #password: Abcdguate2026*****
+      database: Northwind
+      #dbname: <tu_base_de_datos>
+      schema: dl_northwind
+      #threads: 4
+      windows_login: True
+      encrypt: true
+      TrustServerCertificate: true
+
+
+
+

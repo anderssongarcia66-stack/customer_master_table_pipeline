@@ -1,0 +1,36 @@
+version: 2
+
+#-------------------------------------------------------------------------------------
+#          D O C U M E N T A T I O N  //  T E S T S  //  C O N F I G U R A T I O N
+#-------------------------------------------------------------------------------------
+# This is a dbt model test data configuration file. It defines the tests that dbt will run on the data in the models.
+models:
+
+  - name: stg_customer                                                      #Name of the model that is being configured
+    description: "Extract table customers from the source db_northwind"
+    #TEST
+    columns:
+      - name: customer_id                                            #Column that is being tested
+        description: "Unique identifier for each customer"           #description of the column being tested
+        tests:                                                       #Test that will be run on the column being tested
+          - not_null
+          - unique
+    config:
+      database: proceso_northwind
+      #schema: silver
+      #materialized: incremental
+
+
+  - name: stg_employees
+    description: "Table with the silver data of employees"
+    config:
+      database: proceso_northwind
+      #schema: silver
+      #materialized: incremental
+    
+  - name: stg_employee_privileges
+    description: "Table with the silver data of employee privileges"
+    config:
+      database: proceso_northwind
+      #schema: silver
+      #materialized: incremental
